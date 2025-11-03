@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Client/">
+    <Project Path="Client/ReportRAG.Client.Console/ReportRAG.Client.Console.csproj" />
+  </Folder>
+  <Folder Name="/Server/">
+    <Project Path="Server/ReportRAG.Application/ReportRAG.Application.csproj" />
+    <Project Path="Server/ReportRAG.Common/ReportRAG.Common.csproj" />
+    <Project Path="Server/ReportRAG.Domain/ReportRAG.Domain.csproj" />
+    <Project Path="Server/ReportRAG.Infrastructure/ReportRAG.Infrastructure.csproj" />
+    <Project Path="Server/ReportRAG.SemanticKernel/ReportRAG.SemanticKernel.csproj" />
+  </Folder>
+  <Folder Name="/WebService/">
+    <Project Path="WebService/ReportRAG.WebAPI/ReportRAG.WebAPI.csproj" />
+  </Folder>
+</Solution>
