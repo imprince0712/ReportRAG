@@ -12,4 +12,7 @@
 		<PackageReference Include="StackExchange.Redis" Version="2.9.32" />
 		<PackageReference Include="System.Text.Json" Version="9.0.10" />
 	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\ReportRAG.Domain\ReportRAG.Domain.csproj" />
+	</ItemGroup>
 </Project>

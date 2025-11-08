@@ -9,6 +9,9 @@
     <Project Path="Server/ReportRAG.Infrastructure/ReportRAG.Infrastructure.csproj" />
     <Project Path="Server/ReportRAG.SemanticKernel/ReportRAG.SemanticKernel.csproj" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
   <Folder Name="/WebService/">
     <Project Path="WebService/ReportRAG.WebAPI/ReportRAG.WebAPI.csproj" />
   </Folder>

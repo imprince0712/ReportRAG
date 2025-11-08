@@ -17,5 +17,6 @@ namespace ReportRAG.Domain.ValueObjects
         public List<string> Tags { get; set; } = new();
         public string Summary { get; set; } = string.Empty;
         public Dictionary<string, string> CustomProperties { get; set; } = new();
+
     }
 }
