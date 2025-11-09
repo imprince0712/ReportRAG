@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace ReportRAG.Infrastructure.Persistence.Repositories
 {
-    internal class VectorStoreRepository
+    public class VectorStoreRepository
     {
+
     }
 }

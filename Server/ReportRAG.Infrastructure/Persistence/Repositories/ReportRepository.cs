@@ -74,44 +74,68 @@ namespace ReportRAG.Infrastructure.Persistence.Repositories
             throw new NotImplementedException();
         }
 
-        public Task<bool> ExistsAsync(string id, CancellationToken cancellationToken = default)
+        public async Task<bool> ExistsAsync(string id, CancellationToken cancellationToken = default)
         {
+            await Task.CompletedTask;
+            return _cache.ContainsKey(id);
+
+        }
+
+        public async Task<List<Report>> GetAllAsync(CancellationToken cancellationToken = default)
+        {
+            await Task.CompletedTask;
+            return _cache.Values.ToList();
+        }
+
+        public async Task<List<Report>> GetByDateRangeAsync(DateTime from, DateTime to, CancellationToken cancellationToken = default)
+        {
+            await Task.CompletedTask;
+            return _cache.Values.Where(r => r.CreatedAt >= from && r.CreatedAt <= to).ToList();
+        }
+
+        public async Task<Report?> GetByIdAsync(string Id, CancellationToken cancellationToken = default)
+        {
+            await Task.CompletedTask;
+            return _cache.TryGetValue(Id, out var report) ? report : null;
             throw new NotImplementedException();
         }
 
-        public Task<List<Report>> GetAllAsync(CancellationToken cancellationToken = default)
+        public async Task<List<Report>> GetByStatusAsync(ProcessingStatus status, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            await Task.CompletedTask;
+            return _cache.Values.Where(r => r.Status == status).ToList();
         }
 
-        public Task<List<Report>> GetByDateRangeAsync(DateTime from, DateTime to, CancellationToken cancellationToken = default)
+        public async Task<List<Report>> GetByTypeAsync(ReportType type, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            await Task.CompletedTask;
+            return _cache.Values.Where(r => r.Type == type).ToList();
         }
 
-        public Task<Report?> GetByIdAsync(string Id, CancellationToken cancellationToken = default)
+        public async Task<int> GetCountAsync(CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            await Task.CompletedTask;
+            return _cache.Count;
         }
 
-        public Task<List<Report>> GetByStatusAsync(ProcessingStatus status, CancellationToken cancellationToken = default)
+        public async Task<Report> UpdateAsync(Report report, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
-        }
-
-        public Task<List<Report>> GetByTypeAsync(ReportType type, CancellationToken cancellationToken = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> GetCountAsync(CancellationToken cancellationToken = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<Report> UpdateAsync(Report report, CancellationToken cancellationToken = default)
-        {
-            throw new NotImplementedException();
+           await _fileLock.WaitAsync(cancellationToken);
+            try
+            {
+                if(!_cache.ContainsKey(report.Id))
+                {
+                    throw new KeyNotFoundException($"Report with ID {report.Id} not found.");
+                }
+                report.UpdatedAt = DateTime.UtcNow;
+                _cache[report.Id] = report;
+                await SaveToFileAsync(cancellationToken);
+                return report;
+            }
+            finally
+            {
+                _fileLock.Release();
+            }
         }
 
         private void LoadFromFile()
@@ -142,7 +166,11 @@ namespace ReportRAG.Infrastructure.Persistence.Repositories
         {
             try
             {
-                
+                var reports = _cache.Values.ToList();
+                var json = JsonSerializer.Serialize(reports, new JsonSerializerOptions { WriteIndented = true });
+                await File.WriteAllTextAsync(_dataFilePath, json, cancellationToken);
+                _logger.LogInformation("Saved {Count} reports to file", reports.Count);
+
             }
             catch(Exception ex)
             {
